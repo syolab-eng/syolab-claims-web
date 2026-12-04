@@ -300,6 +300,24 @@ button[type="submit"]:disabled {
   margin: 0.2rem 0 0;
 }
 
+.claims-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.6rem;
+  margin: 0 0 0.4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--pending-bg);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.claims-total strong {
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
 .queue {
   grid-column: 1 / -1;
 }

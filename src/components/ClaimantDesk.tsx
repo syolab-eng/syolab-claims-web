@@ -12,6 +12,7 @@ import {
 } from "../domain/validation";
 import { ClaimForm } from "./ClaimForm";
 import { ClaimsList } from "./ClaimsList";
+import { ClaimsTotal } from "./ClaimsTotal";
 import { messageOf, type LoadState } from "./loadState";
 
 const EMPTY_FORM: ClaimFormValues = {
@@ -205,7 +206,12 @@ export function ClaimantDesk() {
             </button>
           </div>
         ) : null}
-        {claims.kind === "ready" ? <ClaimsList claims={claims.data} /> : null}
+        {claims.kind === "ready" ? (
+          <>
+            <ClaimsTotal claims={claims.data} />
+            <ClaimsList claims={claims.data} />
+          </>
+        ) : null}
       </section>
     </main>
   );
