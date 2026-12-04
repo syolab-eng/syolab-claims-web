@@ -21,6 +21,11 @@ export function parseAmount(raw: string): ParsedAmount {
   };
 }
 
+export function formatCents(cents: number): string {
+  const dollars = Math.trunc(cents / 100);
+  return `${dollars}.${String(cents % 100).padStart(2, "0")}`;
+}
+
 export function centsOfStoredAmount(amount: string): number {
   const parsed = parseAmount(amount);
   if (!parsed.ok) {

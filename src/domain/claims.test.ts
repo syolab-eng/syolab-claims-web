@@ -1,5 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { newestFirst, shortId } from "./claims";
+import { newestFirst, shortId, totalClaimedCents } from "./claims";
+
+describe("totalClaimedCents", () => {
+  it("is zero with no claims", () => {
+    expect(totalClaimedCents([])).toBe(0);
+  });
+
+  it("adds every claim amount regardless of status", () => {
+    expect(
+      totalClaimedCents([
+        { amount: "4000.00" },
+        { amount: "6000.00" },
+        { amount: "900.50" },
+      ]),
+    ).toBe(1090050);
+  });
+
+  it("adds in cents so decimal amounts do not drift", () => {
+    expect(totalClaimedCents([{ amount: "0.10" }, { amount: "0.20" }])).toBe(30);
+  });
+});
 
 describe("newestFirst", () => {
   it("orders claims by createdAt descending", () => {
